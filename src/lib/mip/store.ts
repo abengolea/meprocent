@@ -155,7 +155,8 @@ async function sendResendEmail(input: {
 }) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return false;
-  const from = process.env.MIP_NOTIFY_FROM || 'MEPROCENT Industrial Partners <onboarding@resend.dev>';
+  const from =
+    process.env.MIP_NOTIFY_FROM || `MEPROCENT Industrial Partners <${MIP_CONTACT.email}>`;
   try {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',

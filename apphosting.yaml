@@ -17,7 +17,7 @@ env:
     availability:
       - RUNTIME
   - variable: MIP_NOTIFY_FROM
-    value: MEPROCENT Industrial Partners <onboarding@resend.dev>
+    value: MEPROCENT Industrial Partners <lucianocenturion@meprocent.com.ar>
     availability:
       - RUNTIME
   - variable: RESEND_API_KEY
