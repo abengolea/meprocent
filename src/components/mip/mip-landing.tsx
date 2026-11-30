@@ -12,8 +12,6 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { MIP_CONTACT, MIP_DEFINITION, MIP_PATHS } from '@/lib/mip/constants';
 import {
   CASES,
-  CAPABILITIES,
-  ECOSYSTEM,
   FAQS,
   GEO_FUTURE,
   GEO_PRIMARY,
@@ -23,7 +21,7 @@ import {
 } from '@/lib/mip/content';
 import { MipHeroVisual } from './hero-visual';
 import { JsonLd, breadcrumbJsonLd, faqJsonLd, organizationJsonLd, serviceJsonLd } from './json-ld';
-import { SectionLabel, SectionTitle, StatusPillLight } from './ui';
+import { SectionLabel, SectionTitle } from './ui';
 import { CtaTrackLink } from './cta-track-link';
 
 export function MipLanding() {
@@ -221,29 +219,7 @@ export function MipLanding() {
         </div>
       </section>
 
-      <section id="capacidades" className="scroll-mt-24 bg-muted/50 py-20 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <SectionLabel>Capacidades</SectionLabel>
-          <SectionTitle className="text-secondary">Qué respaldo podemos evaluar</SectionTitle>
-          <p className="mt-4 max-w-3xl text-muted-foreground">
-            Comunicamos estas capacidades según su disponibilidad efectiva. “Se puede evaluar” no es una promesa de
-            aprobación. Lo que está en desarrollo o proyectado se indica expresamente.
-          </p>
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {CAPABILITIES.map((c) => (
-              <li key={c.title} className="flex flex-col rounded-lg border border-border bg-card p-6">
-                <StatusPillLight status={c.status} label={c.statusLabel} />
-                <h3 className="mt-3 font-headline text-lg font-semibold uppercase tracking-wide text-secondary">
-                  {c.title}
-                </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{c.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section id="como-funciona" className="scroll-mt-24 py-20 sm:py-24">
+      <section id="como-funciona" className="scroll-mt-24 bg-muted/50 py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionLabel>Proceso</SectionLabel>
           <SectionTitle className="text-secondary">De una oportunidad comercial a un proyecto industrial</SectionTitle>
@@ -371,29 +347,7 @@ export function MipLanding() {
         </div>
       </section>
 
-      <section className="border-t border-border bg-muted/40 py-20 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <SectionLabel>Visión de desarrollo</SectionLabel>
-          <SectionTitle className="text-secondary">Ecosistema Industrial Partners</SectionTitle>
-          <p className="mt-4 max-w-3xl text-muted-foreground">
-            Doce unidades funcionales previstas como estructura de sostén del modelo. No son empresas independientes ni
-            servicios todos operativos hoy. Se desarrollan según la demanda real captada.
-          </p>
-          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {ECOSYSTEM.map((u) => (
-              <li key={u.code} className="rounded-lg border border-border bg-card p-5">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="font-headline text-sm font-bold uppercase tracking-wide text-secondary">{u.name}</p>
-                  <StatusPillLight status={u.status} label={u.statusLabel} />
-                </div>
-                <p className="mt-2 text-sm text-muted-foreground">{u.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="py-20 sm:py-24">
+      <section className="border-t border-border py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-start gap-4">
             <Factory className="mt-1 h-7 w-7 shrink-0 text-primary" />

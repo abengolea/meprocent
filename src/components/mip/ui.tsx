@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import type { CapabilityStatus } from '@/lib/mip/types';
 
 export function SectionLabel({ children, className }: { children: ReactNode; className?: string }) {
   return (
@@ -31,36 +30,6 @@ export function SectionTitle({
     >
       {children}
     </h2>
-  );
-}
-
-export function StatusPill({ status, label }: { status: CapabilityStatus; label: string }) {
-  return (
-    <span
-      className={cn(
-        'inline-flex rounded-sm px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider',
-        status === 'evaluable' && 'bg-primary/15 text-primary',
-        status === 'en_desarrollo' && 'bg-white/10 text-white/70',
-        status === 'proyectada' && 'border border-white/15 text-white/50',
-      )}
-    >
-      {label}
-    </span>
-  );
-}
-
-export function StatusPillLight({ status, label }: { status: CapabilityStatus; label: string }) {
-  return (
-    <span
-      className={cn(
-        'inline-flex rounded-sm px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider',
-        status === 'evaluable' && 'bg-primary/10 text-primary',
-        status === 'en_desarrollo' && 'bg-muted text-muted-foreground',
-        status === 'proyectada' && 'border border-border text-muted-foreground',
-      )}
-    >
-      {label}
-    </span>
   );
 }
 
