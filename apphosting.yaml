@@ -13,6 +13,14 @@ env:
       - BUILD
       - RUNTIME
   - variable: MIP_NOTIFY_EMAIL
-    value: lucianocenturion@meprocent.com.ar
+    value: abengolea1@gmail.com,lucianocenturion@meprocent.com.ar
+    availability:
+      - RUNTIME
+  - variable: MIP_NOTIFY_FROM
+    value: MEPROCENT Industrial Partners <onboarding@resend.dev>
+    availability:
+      - RUNTIME
+  - variable: RESEND_API_KEY
+    secret: RESEND_API_KEY
     availability:
       - RUNTIME

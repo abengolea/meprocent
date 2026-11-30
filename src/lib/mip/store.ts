@@ -185,7 +185,10 @@ async function sendResendEmail(input: {
 
 export async function notifyMipRecord(record: StoredMipRecord & { id?: string }) {
   const webhook = process.env.MIP_NOTIFY_WEBHOOK;
-  const intern = process.env.MIP_NOTIFY_EMAIL || MIP_CONTACT.email;
+  const internList = (process.env.MIP_NOTIFY_EMAIL || MIP_CONTACT.email)
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
   const origin = process.env.NEXT_PUBLIC_SITE_URL || SITE_ORIGIN;
   const channels: string[] = [];
   let confirmationEmail = false;
@@ -226,11 +229,7 @@ export async function notifyMipRecord(record: StoredMipRecord & { id?: string })
 
   if (process.env.RESEND_API_KEY) {
     const kind = isOpp ? 'oportunidad comercial' : 'perfil profesional';
-    const internOk = await sendResendEmail({
-      to: intern,
-      subject: `MIP ${isOpp ? 'oportunidad' : 'perfil'} ${record.reference}`,
-      replyTo: email || undefined,
-      html: `
+    const internHtml = `
         <p>Ingresó una ${kind} a Industrial Partners.</p>
         <p><strong>Referencia:</strong> ${escapeHtml(record.reference)}<br/>
         <strong>Nombre:</strong> ${escapeHtml(nombre)}<br/>
@@ -240,9 +239,16 @@ export async function notifyMipRecord(record: StoredMipRecord & { id?: string })
         <strong>Localidad:</strong> ${escapeHtml(localidad)}</p>
         ${descripcion ? `<p><strong>Detalle:</strong><br/>${escapeHtml(descripcion).replace(/\n/g, '<br/>')}</p>` : ''}
         <p><a href="${origin}${portalPath}">Abrir en el portal</a></p>
-      `,
-    });
-    if (internOk) channels.push('email-interno');
+      `;
+    for (const intern of internList) {
+      const internOk = await sendResendEmail({
+        to: intern,
+        subject: `MIP ${isOpp ? 'oportunidad' : 'perfil'} ${record.reference}`,
+        replyTo: email || undefined,
+        html: internHtml,
+      });
+      if (internOk) channels.push('email-interno');
+    }
 
     if (email) {
       confirmationEmail = await sendResendEmail({
