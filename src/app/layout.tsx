@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
+import { SITE_ORIGIN } from '@/lib/mip/constants';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:9002'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || SITE_ORIGIN),
   title: {
     default: 'MEPROCENT SRL | Soluciones industriales',
     template: '%s | MEPROCENT',

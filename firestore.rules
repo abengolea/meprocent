@@ -84,7 +84,8 @@ service cloud.firestore {
         && request.resource.data.email is string
         && request.resource.data.telefono is string
         && request.resource.data.descripcion is string
-        && request.resource.data.reference is string;
+        && request.resource.data.reference is string
+        && (!('status' in request.resource.data) || request.resource.data.status == 'nueva');
       allow read, update: if isSignedIn() && (hasRole('admin') || isSuperAdmin());
       allow delete: if false;
     }
@@ -95,7 +96,8 @@ service cloud.firestore {
         && request.resource.data.nombre.size() < 200
         && request.resource.data.email is string
         && request.resource.data.telefono is string
-        && request.resource.data.reference is string;
+        && request.resource.data.reference is string
+        && (!('status' in request.resource.data) || request.resource.data.status == 'nueva');
       allow read, update: if isSignedIn() && (hasRole('admin') || isSuperAdmin());
       allow delete: if false;
     }

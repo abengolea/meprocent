@@ -23,5 +23,15 @@ service firebase.storage {
       allow write: if inCompanyOfIntervention(interventionId)
         && !(interventionDoc(interventionId).locked == true);
     }
+
+    // Adjuntos de formularios públicos MIP. Lectura solo para el equipo interno.
+    match /mip/{type}/{reference}/{fileName} {
+      allow create: if type in ['oportunidad', 'perfil']
+        && request.resource.size > 0
+        && request.resource.size <= 4 * 1024 * 1024
+        && request.resource.contentType.matches('image/jpeg|image/png|image/webp|application/pdf');
+      allow read: if isSignedIn() && userDoc().role in ['admin', 'super_admin'];
+      allow update, delete: if false;
+    }
   }
 }

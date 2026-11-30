@@ -4,6 +4,7 @@ import { profileSchema } from '@/lib/mip/schema';
 import { createReference, notifyMipRecord, persistMipRecord } from '@/lib/mip/store';
 
 export const runtime = 'nodejs';
+export const maxDuration = 60;
 
 const MIN_MS = 2500;
 
@@ -54,7 +55,19 @@ export async function POST(request: Request) {
     );
   }
 
-  await notifyMipRecord({ type: 'perfil', reference, payload: { especialidad: data.especialidad, localidad: data.localidad } });
+  const notified = await notifyMipRecord({
+    type: 'perfil',
+    reference,
+    id: stored.id,
+    payload: {
+      nombre: data.nombre,
+      email: data.email,
+      telefono: data.telefono,
+      especialidad: data.especialidad,
+      localidad: data.localidad,
+      presentacion: data.presentacion || data.experiencia,
+    },
+  });
 
-  return NextResponse.json({ ok: true, reference });
+  return NextResponse.json({ ok: true, reference, confirmationEmail: notified.confirmationEmail });
 }

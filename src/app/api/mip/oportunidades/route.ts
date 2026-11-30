@@ -3,9 +3,10 @@ import { FILE_LIMITS } from '@/lib/mip/constants';
 import { derivePriority } from '@/lib/mip/priority';
 import { clientKey, rateLimit } from '@/lib/mip/rate-limit';
 import { isAllowedFile, opportunitySchema } from '@/lib/mip/schema';
-import { createReference, notifyMipRecord, persistMipRecord } from '@/lib/mip/store';
+import { createReference, notifyMipRecord, persistMipRecord, uploadMipAttachments } from '@/lib/mip/store';
 
 export const runtime = 'nodejs';
+export const maxDuration = 60;
 
 const MIN_MS = 2500;
 
@@ -19,7 +20,7 @@ export async function POST(request: Request) {
   }
 
   let payloadRaw: unknown;
-  const fileMeta: { name: string; type: string; size: number }[] = [];
+  const incomingFiles: File[] = [];
 
   const contentType = request.headers.get('content-type') || '';
   try {
@@ -35,8 +36,8 @@ export async function POST(request: Request) {
             { status: 400 },
           );
         }
-        if (fileMeta.length >= FILE_LIMITS.maxFiles) break;
-        fileMeta.push({ name: item.name.slice(0, 180), type: item.type, size: item.size });
+        if (incomingFiles.length >= FILE_LIMITS.maxFiles) break;
+        incomingFiles.push(item);
       }
     } else {
       payloadRaw = await request.json();
@@ -60,12 +61,13 @@ export async function POST(request: Request) {
 
   const reference = createReference('MIP');
   const { website: _hp, startedAt: _t, ...safe } = data;
+  const adjuntos = await uploadMipAttachments('oportunidad', reference, incomingFiles);
   const stored = await persistMipRecord({
     type: 'oportunidad',
     reference,
     payload: {
       ...safe,
-      adjuntos: fileMeta,
+      adjuntos,
       priority: derivePriority(data),
       userAgent: request.headers.get('user-agent')?.slice(0, 180) || '',
     },
@@ -78,7 +80,19 @@ export async function POST(request: Request) {
     );
   }
 
-  await notifyMipRecord({ type: 'oportunidad', reference, payload: { especialidad: data.especialidad, localidad: data.localidad } });
+  const notified = await notifyMipRecord({
+    type: 'oportunidad',
+    reference,
+    id: stored.id,
+    payload: {
+      nombre: data.nombre,
+      email: data.email,
+      telefono: data.telefono,
+      especialidad: data.especialidad,
+      localidad: data.localidad,
+      descripcion: data.descripcion,
+    },
+  });
 
-  return NextResponse.json({ ok: true, reference });
+  return NextResponse.json({ ok: true, reference, confirmationEmail: notified.confirmationEmail });
 }

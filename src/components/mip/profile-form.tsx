@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { MIP_PATHS } from '@/lib/mip/constants';
+import { MIP_CONTACT, MIP_PATHS } from '@/lib/mip/constants';
 import { profileSchema } from '@/lib/mip/schema';
 import { ESPECIALIDADES } from '@/lib/mip/types';
 import { trackMipEvent } from '@/lib/mip/analytics';
@@ -22,6 +22,7 @@ export function ProfileForm() {
   const [reference, setReference] = React.useState<string | null>(null);
   const [formError, setFormError] = React.useState<string | null>(null);
   const [errors, setErrors] = React.useState<FieldErrors>({});
+  const [confirmationEmail, setConfirmationEmail] = React.useState(false);
 
   if (reference) {
     return (
@@ -35,9 +36,27 @@ export function ProfileForm() {
         <p className="mt-4 font-medium">
           Referencia: <span className="font-mono text-primary">{reference}</span>
         </p>
-        <Button asChild className="mt-8">
-          <Link href={MIP_PATHS.home}>Volver a Industrial Partners</Link>
-        </Button>
+        <p className="mt-3 text-sm text-muted-foreground">
+          {confirmationEmail
+            ? 'Te enviamos un correo con este número de referencia.'
+            : 'Guardá el número de referencia por si nos escribís.'}
+        </p>
+        <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <Button asChild>
+            <Link href={MIP_PATHS.home}>Volver a Industrial Partners</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <a
+              href={`https://wa.me/${MIP_CONTACT.whatsapp}?text=${encodeURIComponent(
+                `Hola. Presenté mi perfil profesional (ref. ${reference}) y quería confirmar que lo recibieron.`,
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Escribir por WhatsApp
+            </a>
+          </Button>
+        </div>
       </div>
     );
   }
@@ -90,6 +109,7 @@ export function ProfileForm() {
         return;
       }
       setReference(data.reference);
+      setConfirmationEmail(Boolean(data.confirmationEmail));
       trackMipEvent('mip_profile_submitted', { ok: true });
     } catch {
       setFormError('No pudimos confirmar la recepción. Intentá de nuevo.');

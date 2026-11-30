@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { FILE_LIMITS, MIP_PATHS } from '@/lib/mip/constants';
+import { FILE_LIMITS, MIP_CONTACT, MIP_PATHS } from '@/lib/mip/constants';
 import { isAllowedFile, opportunitySchema } from '@/lib/mip/schema';
 import { ESPECIALIDADES, NECESIDADES, SITUACIONES_COMERCIALES } from '@/lib/mip/types';
 import { trackMipEvent } from '@/lib/mip/analytics';
@@ -27,6 +27,7 @@ export function OpportunityForm() {
   const [errors, setErrors] = React.useState<FieldErrors>({});
   const [files, setFiles] = React.useState<File[]>([]);
   const [fileNote, setFileNote] = React.useState<string | null>(null);
+  const [confirmationEmail, setConfirmationEmail] = React.useState(false);
 
   const markStart = () => {
     if (!trackedStart.current) {
@@ -93,6 +94,7 @@ export function OpportunityForm() {
         return;
       }
       setReference(data.reference);
+      setConfirmationEmail(Boolean(data.confirmationEmail));
       trackMipEvent('mip_project_submitted', { ok: true });
     } catch {
       setFormError('No pudimos confirmar la recepción. Intentá de nuevo o escribinos por WhatsApp.');
@@ -135,10 +137,26 @@ export function OpportunityForm() {
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
           La presentación de una oportunidad no implica aprobación, contratación ni financiamiento automático.
+          {confirmationEmail
+            ? ' Te enviamos un correo con este número de referencia.'
+            : ' Guardá el número de referencia por si nos escribís.'}
         </p>
-        <Button asChild className="mt-8">
-          <Link href={MIP_PATHS.home}>Volver a Industrial Partners</Link>
-        </Button>
+        <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <Button asChild>
+            <Link href={MIP_PATHS.home}>Volver a Industrial Partners</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <a
+              href={`https://wa.me/${MIP_CONTACT.whatsapp}?text=${encodeURIComponent(
+                `Hola. Presenté una oportunidad (ref. ${reference}) y quería confirmar que la recibieron.`,
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Escribir por WhatsApp
+            </a>
+          </Button>
+        </div>
       </div>
     );
   }
@@ -278,35 +296,35 @@ export function OpportunityForm() {
             <input type="checkbox" name="sinInformacionEconomica" className="mt-1 h-4 w-4 accent-primary" />
             <span>No tengo esa información económica todavía.</span>
           </label>
-
-          <div>
-            <Label htmlFor="files">Documentación opcional</Label>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Fotografías, planos, presupuestos o especificaciones en JPG, PNG, WEBP o PDF. Máximo {FILE_LIMITS.maxFiles}{' '}
-              archivos de 4 MB. No compartas documentos confidenciales de terceros sin autorización. No envíes DNI, CUIT
-              ni datos bancarios en esta instancia.
-            </p>
-            <Input
-              id="files"
-              type="file"
-              className="mt-2"
-              accept={FILE_LIMITS.acceptAttr}
-              multiple
-              onChange={(e) => onFiles(e.target.files)}
-            />
-            {fileNote && <p className="mt-1 text-sm text-destructive">{fileNote}</p>}
-            {files.length > 0 && (
-              <ul className="mt-2 list-disc pl-5 text-sm text-muted-foreground">
-                {files.map((f) => (
-                  <li key={f.name}>
-                    {f.name} ({Math.round(f.size / 1024)} KB)
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
         </fieldset>
       )}
+
+      <div>
+        <Label htmlFor="files">Documentación opcional</Label>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Fotografías, planos, presupuestos o especificaciones en JPG, PNG, WEBP o PDF. Máximo {FILE_LIMITS.maxFiles}{' '}
+          archivos de 4 MB. No compartas documentos confidenciales de terceros sin autorización. No envíes DNI, CUIT ni
+          datos bancarios en esta instancia.
+        </p>
+        <Input
+          id="files"
+          type="file"
+          className="mt-2"
+          accept={FILE_LIMITS.acceptAttr}
+          multiple
+          onChange={(e) => onFiles(e.target.files)}
+        />
+        {fileNote && <p className="mt-1 text-sm text-destructive">{fileNote}</p>}
+        {files.length > 0 && (
+          <ul className="mt-2 list-disc pl-5 text-sm text-muted-foreground">
+            {files.map((f) => (
+              <li key={f.name}>
+                {f.name} ({Math.round(f.size / 1024)} KB)
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
 
       <fieldset className="space-y-3 border-t border-border pt-6">
         <label className="flex items-start gap-2 text-sm">

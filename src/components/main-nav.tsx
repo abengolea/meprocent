@@ -39,6 +39,7 @@ import { useState, useEffect } from 'react';
 import { QrScanner } from './equipment/qr-scanner';
 import { useUser } from '@/firebase';
 import { MeprocentBrand } from './logo';
+import { MipInboxBadge } from './mip/mip-inbox-badge';
 
 const rolesEquipos = ['admin', 'super_admin', 'supervisor', 'tecnico', 'tecnico_senior'];
 
@@ -82,9 +83,10 @@ export function MainNav() {
         isActive={pathname === item.href || (item.href !== '/tablero' && pathname.startsWith(item.href))}
         className="justify-start h-10 px-3 hover:bg-sidebar-accent"
       >
-        <Link href={item.href}>
+        <Link href={item.href} className="flex w-full items-center">
           <item.icon className="h-5 w-5 mr-3" />
           <span className="font-medium">{item.label}</span>
+          {item.href === '/mip' ? <MipInboxBadge /> : null}
         </Link>
       </SidebarMenuButton>
     </SidebarMenuItem>

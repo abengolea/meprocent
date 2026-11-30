@@ -101,3 +101,53 @@ export const STATUS_LABELS: Record<MipOpportunityStatus, string> = {
   finalizado: 'Finalizado',
   archivado: 'Archivado',
 };
+
+export const STATUS_ORDER: MipOpportunityStatus[] = [
+  'nueva',
+  'pendiente_contacto',
+  'contactado',
+  'informacion_insuficiente',
+  'pendiente_documentacion',
+  'pendiente_confidencialidad',
+  'evaluacion_tecnica',
+  'evaluacion_economica',
+  'evaluacion_juridica',
+  'evaluacion_comercial',
+  'preparacion_propuesta',
+  'negociacion',
+  'aprobado',
+  'rechazado',
+  'suspendido',
+  'en_ejecucion',
+  'finalizado',
+  'archivado',
+];
+
+export const CLOSED_STATUSES: MipOpportunityStatus[] = [
+  'aprobado',
+  'rechazado',
+  'suspendido',
+  'finalizado',
+  'archivado',
+];
+
+export type MipAttachment = {
+  name: string;
+  type: string;
+  size: number;
+  path?: string;
+};
+
+export type MipNote = {
+  text: string;
+  at: string;
+  by?: string;
+};
+
+export function necesidadLabel(value: string) {
+  return NECESIDADES.find((item) => item.value === value)?.label || value;
+}
+
+export function situacionLabel(value: string) {
+  return SITUACIONES_COMERCIALES.find((item) => item.value === value)?.label || value;
+}
