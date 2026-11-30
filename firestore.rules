@@ -77,6 +77,29 @@ service cloud.firestore {
       }
     }
 
+    match /mipOportunidades/{id} {
+      allow create: if request.resource.data.nombre is string
+        && request.resource.data.nombre.size() >= 3
+        && request.resource.data.nombre.size() < 200
+        && request.resource.data.email is string
+        && request.resource.data.telefono is string
+        && request.resource.data.descripcion is string
+        && request.resource.data.reference is string;
+      allow read, update: if isSignedIn() && (hasRole('admin') || isSuperAdmin());
+      allow delete: if false;
+    }
+
+    match /mipPerfiles/{id} {
+      allow create: if request.resource.data.nombre is string
+        && request.resource.data.nombre.size() >= 3
+        && request.resource.data.nombre.size() < 200
+        && request.resource.data.email is string
+        && request.resource.data.telefono is string
+        && request.resource.data.reference is string;
+      allow read, update: if isSignedIn() && (hasRole('admin') || isSuperAdmin());
+      allow delete: if false;
+    }
+
     match /planes/{planId} {
       allow read: if isSignedIn();
       allow write: if hasRole('admin') || isSuperAdmin();

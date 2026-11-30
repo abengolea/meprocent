@@ -20,6 +20,8 @@ import {
 } from 'lucide-react';
 import { HeroVisual } from '@/components/landing/hero-visual';
 import { SiteHeader } from '@/components/landing/site-header';
+import { HomeMipBand, HomeTwoDoors } from '@/components/mip/home-mip-section';
+import { MIP_PATHS } from '@/lib/mip/constants';
 import { MeprocentBrand } from '@/components/logo';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -194,6 +196,8 @@ export function LandingHome() {
           <HeroVisual />
         </div>
       </section>
+
+      <HomeTwoDoors />
 
       {/* Empresa */}
       <section id="empresa" className="scroll-mt-24 border-b border-border bg-background py-20 sm:py-24">
@@ -437,6 +441,8 @@ export function LandingHome() {
         </div>
       </section>
 
+      <HomeMipBand />
+
       {/* Contacto */}
       <section id="contacto" className="scroll-mt-24 border-t border-border bg-secondary py-20 text-white sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -513,9 +519,20 @@ export function LandingHome() {
               Soluciones industriales con foco en ingeniería especializada.
             </p>
           </div>
-          <p className="text-center text-xs sm:text-right">
-            © {new Date().getFullYear()} MEPROCENT Soluciones Industriales SRL. Todos los derechos reservados.
-          </p>
+          <div className="flex flex-col items-center gap-2 text-center text-xs sm:items-end sm:text-right">
+            <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 sm:justify-end">
+              <Link href={MIP_PATHS.home} className="hover:text-primary">
+                Industrial Partners
+              </Link>
+              <Link href={MIP_PATHS.privacidad} className="hover:text-primary">
+                Privacidad
+              </Link>
+              <Link href="/acceso" className="hover:text-primary">
+                Portal
+              </Link>
+            </div>
+            <p>© {new Date().getFullYear()} MEPROCENT Soluciones Industriales SRL. Todos los derechos reservados.</p>
+          </div>
         </div>
       </footer>
     </div>

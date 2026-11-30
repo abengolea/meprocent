@@ -7,16 +7,23 @@ import { cn } from '@/lib/utils';
 import { MeprocentBrand } from '@/components/logo';
 import { Button } from '@/components/ui/button';
 
-const NAV = [
+const HASH_NAV = [
   { href: '#empresa', label: 'Empresa' },
-  { href: '#carpeta', label: 'Carpeta' },
+  { href: '#carpeta', label: 'Carpeta', compactHide: true },
   { href: '#servicios', label: 'Servicios' },
-  { href: '#metodologia', label: 'Metodología' },
-  { href: '#equipo', label: 'Equipo' },
-  { href: '#contacto', label: 'Contacto' },
+  { href: '#metodologia', label: 'Metodología', compactHide: true },
+  { href: '#equipo', label: 'Equipo', compactHide: true },
 ] as const;
 
-export function SiteHeader() {
+function navClass(accent?: boolean, compactHide?: boolean) {
+  return cn(
+    'text-sm font-medium tracking-wide transition-colors hover:text-primary',
+    accent ? 'text-primary' : 'text-white/80',
+    compactHide && 'hidden xl:inline',
+  );
+}
+
+export function SiteHeader({ solid = false }: { solid?: boolean }) {
   const [open, setOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
 
@@ -38,7 +45,7 @@ export function SiteHeader() {
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300',
-        scrolled
+        solid || scrolled
           ? 'border-b border-white/10 bg-[#14263b]/95 shadow-lg shadow-black/25 backdrop-blur-md'
           : 'bg-transparent',
       )}
@@ -48,16 +55,18 @@ export function SiteHeader() {
           <MeprocentBrand size="2xl" priority className="max-w-[min(88vw,24rem)] sm:max-w-[28rem]" />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Principal">
-          {NAV.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium tracking-wide text-white/80 transition-colors hover:text-primary"
-            >
+        <nav className="hidden items-center gap-6 md:flex lg:gap-8" aria-label="Principal">
+          {HASH_NAV.map((item) => (
+            <a key={item.href} href={item.href} className={navClass(false, 'compactHide' in item && item.compactHide)}>
               {item.label}
             </a>
           ))}
+          <Link href="/industrial-partners" className={navClass(true)}>
+            Industrial Partners
+          </Link>
+          <a href="#contacto" className={navClass()}>
+            Contacto
+          </a>
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
@@ -80,10 +89,10 @@ export function SiteHeader() {
         </button>
       </div>
 
-      {open && (
+      {open ? (
         <div className="border-t border-white/10 bg-secondary md:hidden">
           <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4" aria-label="Móvil">
-            {NAV.map((item) => (
+            {HASH_NAV.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
@@ -93,6 +102,20 @@ export function SiteHeader() {
                 {item.label}
               </a>
             ))}
+            <Link
+              href="/industrial-partners"
+              className="rounded-md px-3 py-2.5 text-base font-medium text-primary hover:bg-white/5"
+              onClick={() => setOpen(false)}
+            >
+              Industrial Partners | Respaldo empresarial
+            </Link>
+            <a
+              href="#contacto"
+              className="rounded-md px-3 py-2.5 text-base font-medium text-white/90 hover:bg-white/5"
+              onClick={() => setOpen(false)}
+            >
+              Contacto
+            </a>
             <div className="mt-3 flex flex-col gap-2 border-t border-white/10 pt-4">
               <Button asChild variant="outline" className="border-white/25 bg-transparent text-white">
                 <Link href="/acceso" onClick={() => setOpen(false)}>
@@ -107,7 +130,7 @@ export function SiteHeader() {
             </div>
           </nav>
         </div>
-      )}
+      ) : null}
     </header>
   );
 }

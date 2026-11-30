@@ -15,6 +15,7 @@ import {
   Building,
   FlaskConical,
   Bug,
+  Handshake,
 } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
@@ -54,6 +55,7 @@ const allNavItems = [
   { href: '/planes', label: 'Planes Mtto.', icon: ClipboardList, roles: ['admin', 'super_admin', 'supervisor'] },
   { href: '/reportes', label: 'Reportes', icon: BarChart, roles: ['admin', 'super_admin', 'supervisor'] },
   { href: '/settings', label: 'Configuración', icon: Settings, roles: ['admin', 'super_admin'] },
+  { href: '/mip', label: 'Industrial Partners', icon: Handshake, roles: ['admin', 'super_admin'] },
 ];
 
 export function MainNav() {
@@ -88,7 +90,7 @@ export function MainNav() {
     </SidebarMenuItem>
   );
 
-  const order = ['/tablero', '/empresas', '/usuarios', 'mantenimiento', 'fumigacion', '/alarmas', '/insumos', '/planes', '/reportes', '/settings'];
+  const order = ['/tablero', '/empresas', '/usuarios', 'mantenimiento', 'fumigacion', '/alarmas', '/insumos', '/planes', '/reportes', '/mip', '/settings'];
 
   return (
     <nav className="flex flex-col h-full bg-sidebar">

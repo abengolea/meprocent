@@ -40,6 +40,10 @@ next-env.d.ts
 .genkit/*
 .env*
 
+# MIP submissions (datos personales / oportunidades)
+/data/mip
+/data/mip-uploads
+
 # firebase
 firebase-debug.log
 firestore-debug.log.env.local

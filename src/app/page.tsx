@@ -30,6 +30,13 @@ const jsonLd = {
   telephone: '+54-336-4322386',
   email: 'lucianocenturion@meprocent.com.ar',
   url: 'https://meprocent.com.ar',
+  department: {
+    '@type': 'Organization',
+    name: 'MEPROCENT INDUSTRIAL PARTNERS',
+    url: 'https://meprocent.com.ar/industrial-partners',
+    description:
+      'Unidad de negocios argentina orientada al respaldo empresarial de técnicos independientes, profesionales, monotributistas y pequeños contratistas industriales.',
+  },
 };
 
 export default function HomePage() {
