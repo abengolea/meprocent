@@ -11,7 +11,6 @@ import { MIP_PATHS } from '@/lib/mip/constants';
 import { trackMipEvent } from '@/lib/mip/analytics';
 
 const NAV = [
-  { href: MIP_PATHS.home, label: 'Industrial Partners' },
   { href: `${MIP_PATHS.home}#como-funciona`, label: 'Cómo funciona' },
   { href: MIP_PATHS.faq, label: 'Preguntas' },
   { href: MIP_PATHS.blog, label: 'Contenidos' },
@@ -106,6 +105,13 @@ export function MipHeader() {
       {open && (
         <div className="border-t border-white/10 bg-secondary md:hidden">
           <nav className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4" aria-label="Móvil">
+            <Link
+              href={MIP_PATHS.home}
+              className="rounded-md px-3 py-2.5 text-base font-medium text-primary hover:bg-white/5"
+              onClick={() => setOpen(false)}
+            >
+              Industrial Partners | Respaldo empresarial
+            </Link>
             {NAV.map((item) => (
               <Link
                 key={item.href}
